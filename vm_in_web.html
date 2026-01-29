@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Linux VM in Browser</title>
+</head>
+<body>
+    <div id="screen_container">
+        <div style="white-space: pre; font: 14px monospace; line-height: 14px"></div>
+        <canvas style="display: none"></canvas>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/v86@latest/build/libv86.js"></script>
+    <script>
+        var emulator = new V86({
+            wasm_path: "https://cdn.jsdelivr.net/npm/v86@latest/build/v86.wasm",
+            memory_size: 128 * 1024 * 1024,
+            vga_memory_size: 8 * 1024 * 1024,
+            screen_container: document.getElementById("screen_container"),
+            bios: { url: "https://cdn.jsdelivr.net/npm/v86@latest/bios/seabios.bin" },
+            vga_bios: { url: "https://cdn.jsdelivr.net/npm/v86@latest/bios/vgabios.bin" },
+            cdrom: { url: "https://i.copy.sh/linux.iso" },  // ~6MB Alpine
+            autostart: true,
+        });
+    </script>
+</body>
+</html>

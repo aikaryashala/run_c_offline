@@ -1,0 +1,121 @@
+/* Custom styles for syntax highlighting overlay */
+
+/* Make sure the highlight div is positioned correctly UNDER the textarea */
+.shiki-editor-highlight {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: auto;
+    padding: 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace !important;
+    font-size: 14px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+/* Hide scrollbar on highlight div since textarea handles scrolling */
+.shiki-editor-highlight::-webkit-scrollbar {
+    display: none;
+}
+.shiki-editor-highlight {
+    scrollbar-width: none;
+}
+
+.shiki-editor-highlight pre {
+    margin: 0;
+    padding: 0;
+    background: transparent !important;
+    border: none;
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+}
+
+.shiki-editor-highlight code {
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    background: transparent !important;
+    padding: 0;
+}
+
+/* Ensure textarea is on top for input but text is completely transparent */
+.shiki-editor-textarea {
+    position: relative;
+    z-index: 2;
+    background: transparent !important;
+    color: transparent !important;
+    caret-color: #fff !important;
+    -webkit-text-fill-color: transparent !important;
+}
+
+.shiki-editor-textarea::selection {
+    background: rgba(100, 199, 255, 0.3) !important;
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+}
+
+/* Override Prism theme colors to match dark theme */
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+    color: #6a9955;
+}
+
+.token.punctuation {
+    color: #d4d4d4;
+}
+
+.token.property,
+.token.tag,
+.token.boolean,
+.token.number,
+.token.constant,
+.token.symbol,
+.token.deleted {
+    color: #b5cea8;
+}
+
+.token.selector,
+.token.attr-name,
+.token.string,
+.token.char,
+.token.builtin,
+.token.inserted {
+    color: #ce9178;
+}
+
+.token.operator,
+.token.entity,
+.token.url,
+.language-css .token.string,
+.style .token.string {
+    color: #d4d4d4;
+}
+
+.token.atrule,
+.token.attr-value,
+.token.keyword {
+    color: #c586c0;
+}
+
+.token.function,
+.token.class-name {
+    color: #dcdcaa;
+}
+
+.token.regex,
+.token.important,
+.token.variable {
+    color: #d16969;
+}
+
+.token.macro {
+    color: #569cd6;
+}
